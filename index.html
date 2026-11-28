@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171525">
+  <title>Quelques mots pour toi</title>
+  <style>
+    :root {
+      --night: #171525;
+      --plum: #29233d;
+      --rose: #e8a9b8;
+      --cream: #fff7f1;
+      --muted: #c9bfd0;
+      --gold: #e8d2a6;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 18% 15%, rgba(119, 89, 143, .25), transparent 38%),
+        radial-gradient(ellipse at 82% 78%, rgba(177, 105, 129, .16), transparent 40%),
+        linear-gradient(145deg, #171525, #211c31 55%, #171525);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .28;
+      background-image:
+        radial-gradient(1px 1px at 12% 21%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 78% 13%, #fff 98%, transparent),
+        radial-gradient(1.5px 1.5px at 64% 38%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 29% 71%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 91% 83%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 48% 91%, #fff 98%, transparent);
+      background-size: 320px 260px;
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .15; } to { opacity: .4; } }
+    .wrap {
+      width: min(760px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 58px 0 42px;
+      position: relative;
+    }
+    .intro { text-align: center; padding: 28px 12px 42px; }
+    .eyebrow {
+      color: var(--gold);
+      font: 600 11px/1.5 Arial, sans-serif;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-weight: 400;
+      font-size: clamp(2.4rem, 8vw, 4.5rem);
+      line-height: 1.06;
+      margin: 17px 0 16px;
+      letter-spacing: -.045em;
+    }
+    h1 span { color: var(--rose); font-style: italic; }
+    .intro p {
+      max-width: 470px;
+      margin: 0 auto;
+      color: var(--muted);
+      font: 15px/1.8 Arial, sans-serif;
+    }
+    .envelope-area { display: flex; justify-content: center; margin: 14px 0 42px; }
+    .envelope {
+      width: 110px; height: 78px;
+      border: 1px solid rgba(232, 169, 184, .55);
+      border-radius: 5px;
+      position: relative;
+      display: grid; place-items: center;
+      background: linear-gradient(145deg, #4a354d, #342a43);
+      box-shadow: 0 12px 35px rgba(0,0,0,.24);
+      animation: float 4s ease-in-out infinite;
+    }
+    .envelope::before, .envelope::after {
+      content: ""; position: absolute; bottom: 0; width: 0; height: 0;
+      border-style: solid;
+    }
+    .envelope::before {
+      left: 0; border-width: 0 54px 43px 54px;
+      border-color: transparent transparent rgba(232,169,184,.15) transparent;
+    }
+    .envelope::after {
+      top: 0; left: 0; border-width: 40px 54px 0 54px;
+      border-color: #725064 transparent transparent transparent;
+      filter: brightness(1.08);
+    }
+    .seal {
+      z-index: 1; width: 25px; height: 25px; border-radius: 50%;
+      display: grid; place-items: center; color: #fff1ed;
+      background: #b9788d; font-size: 13px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .hint { text-align: center; color: #a99caf; font: 12px Arial, sans-serif; margin-top: -26px; }
+    .poems { display: grid; gap: 18px; }
+    .poem {
+      position: relative;
+      padding: 29px clamp(22px, 6vw, 48px) 32px;
+      border: 1px solid rgba(232, 210, 166, .2);
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+      box-shadow: 0 18px 45px rgba(0,0,0,.12);
+      backdrop-filter: blur(7px);
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .poem.visible { opacity: 1; transform: translateY(0); }
+    .number {
+      color: var(--gold); font: 600 10px Arial, sans-serif;
+      letter-spacing: .2em; text-transform: uppercase;
+    }
+    h2 { font-size: 1.55rem; font-weight: 400; margin: 10px 0 21px; }
+    .verse { color: #f5e9e7; font-size: clamp(15px, 2.8vw, 17px); line-height: 1.95; }
+    .verse p { margin: 0; }
+    .verse p + p { margin-top: 12px; }
+    .heart { color: var(--rose); font-size: 18px; margin-top: 18px; }
+    .closing {
+      text-align: center; padding: 58px 18px 22px;
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .9s ease, transform .9s ease;
+    }
+    .closing.visible { opacity: 1; transform: translateY(0); }
+    .closing .line {
+      color: var(--rose); font-size: clamp(1.45rem, 5vw, 2.2rem);
+      font-style: italic; line-height: 1.4; margin: 0 auto 16px;
+    }
+    .closing p { color: var(--muted); font: 14px/1.8 Arial, sans-serif; max-width: 470px; margin: 0 auto; }
+    footer { text-align: center; color: #847b91; font: 11px Arial, sans-serif; padding: 35px 0 0; }
+    .actions { display: flex; justify-content: center; margin-top: 28px; }
+    button {
+      appearance: none; border: 1px solid rgba(232,169,184,.55);
+      color: var(--cream); background: rgba(232,169,184,.1);
+      padding: 12px 19px; border-radius: 99px; cursor: pointer;
+      font: 13px Arial, sans-serif; transition: background .2s, transform .2s;
+    }
+    button:hover { background: rgba(232,169,184,.2); transform: translateY(-2px); }
+    button:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; scroll-behavior: auto !important; transition: none !important; }
+      .poem, .closing { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="intro">
+      <div class="eyebrow">Quelques mots, tout simplement</div>
+      <h1>J'avais envie<br>de te dire <span>quelque chose.</span></h1>
+      <p>Pas un grand discours, ni une attente particulière. Juste quelques pensées que j'avais envie de mettre en mots.</p>
+    </header>
+
+    <div class="envelope-area" aria-hidden="true">
+      <div class="envelope"><div class="seal">♥</div></div>
+    </div>
+    <div class="hint">Prends ton temps, et lis-les à ton rythme.</div>
+
+    <section class="poems" aria-label="Quatre petits poèmes">
+      <article class="poem">
+        <div class="number">01 · Quelques excuses</div>
+        <h2>Je ne voulais pas te mettre la pression</h2>
+        <div class="verse">
+          <p>J'ai parfois voulu prolonger nos échanges,<br>
+          sans voir que le bon moment se dérange.</p>
+          <p>Si mes messages ont pris un peu trop de place,<br>
+          je suis désolé, ce n'était pas ce que je voulais en face.</p>
+          <p>Je ne cherchais pas à te presser,<br>
+          seulement à te montrer que j'aimais te parler.</p>
+          <p>Alors pardon si j'en ai parfois trop fait,<br>
+          je voulais simplement bien faire, en toute sincérité.</p>
+        </div>
+        <div class="heart">♡</div>
+      </article>
+
+      <article class="poem">
+        <div class="number">02 · Ce qui m'attire</div>
+        <h2>Bien plus qu'un joli sourire</h2>
+        <div class="verse">
+          <p>Au début, j'ai remarqué ton sourire,<br>
+          puis j'ai eu envie d'en savoir plus, de te découvrir.</p>
+          <p>Car derrière tes yeux et ta beauté,<br>
+          il y a bien d'autres choses que j'ai appris à apprécier.</p>
+          <p>Au fil des messages et des petits instants,<br>
+          j'ai eu plaisir à te connaître autrement.</p>
+          <p>Et c'est cette envie de te découvrir encore,<br>
+          qui donne à nos échanges leur petit quelque chose.</p>
+        </div>
+        <div class="heart">♡</div>
+      </article>
+
+      <article class="poem">
+        <div class="number">03 · Ta personnalité</div>
+        <h2>Ce que j'aime apprendre de toi</h2>
+        <div class="verse">
+          <p>J'aime ton humour et nos petits délires,<br>
+          ces conversations qui peuvent me faire sourire.</p>
+          <p>J'aime ta façon de raconter tes journées,<br>
+          et ces petits détails que tu viens partager.</p>
+          <p>Petit à petit, j'ai appris à apprécier<br>
+          la personne que tu laisses entrevoir à travers l'écran.</p>
+          <p>Ce n'est pas seulement ton charme qui me plaît,<br>
+          c'est aussi ta personnalité que j'aimerais mieux connaître.</p>
+        </div>
+        <div class="heart">♡</div>
+      </article>
+
+      <article class="poem">
+        <div class="number">04 · Une envie toute simple</div>
+        <h2>Et si on se rencontrait ?</h2>
+        <div class="verse">
+          <p>Après ces messages que l'on a échangés,<br>
+          j'aimerais bien un jour pouvoir te rencontrer.</p>
+          <p>Un moment simple, un café, quelques rires,<br>
+          et voir si le plaisir de parler devient celui de se découvrir.</p>
+          <p>Sans scénario, sans promesse à faire,<br>
+          juste un instant à partager, si tu en as envie, bien sûr.</p>
+          <p>Et si ce moment ne se présente pas,<br>
+          je respecterai aussi ton choix, tout simplement.</p>
+        </div>
+        <div class="heart">♡</div>
+      </article>
+    </section>
+
+    <section class="closing">
+      <p class="line">« Je voulais simplement que tu saches tout ça. »</p>
+      <p>Sans attente et sans obligation de réponse. Je respecte ton rythme et ce que tu ressens. Prends soin de toi 🤍</p>
+      <div class="actions">
+        <button type="button" id="replay">Relire depuis le début</button>
+      </div>
+    </section>
+    <footer>Écrit avec sincérité · et sans pression</footer>
+  </main>
+
+  <script>
+    const items = [...document.querySelectorAll('.poem, .closing')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if ('IntersectionObserver' in window && !reducedMotion) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      items.forEach(item => observer.observe(item));
+    } else {
+      items.forEach(item => item.classList.add('visible'));
+    }
+
+    document.getElementById('replay').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? 'auto' : 'smooth' });
+    });
+  </script>
+</body>
+</html>
